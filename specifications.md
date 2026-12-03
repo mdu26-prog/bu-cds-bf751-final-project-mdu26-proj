@@ -19,7 +19,7 @@ flowchart TD
     immunelist[/"Curated immune gene list"/]
     funcdb[/"Functional annotation DB<br>GO / KEGG"/]
 
-    REAR["REAR_AND_TREAT<br>Rear mosquitoes under different temperature conditions"]
+    REAR["REAR_AND_TREAT<br>Rear mosquitoes under different temperature and infection conditions"]
     %%COLLECT["COLLECT_SAMPLES<br>life stage, replicate"]
     %%EXTRACT["RNA_EXTRACTION_AND_QC"]
     %%SEQ["LIBRARY_PREP_AND_SEQUENCING"]
@@ -36,7 +36,7 @@ flowchart TD
     PCA["PCA_AND_SAMPLE_CLUSTERING"]
     DEIMM["DE_IMMUNE_INFECTION_x_TEMP"]
     DETEMP["DE_TEMPERATURE"]
-    DESTAGE["DE_LIFE_STAGE"]
+    %% DESTAGE["DE_LIFE_STAGE"]
     %% adding in
     subgraph RNAPROCESSING["RNA_PROCESS"]
         direction LR
@@ -44,10 +44,9 @@ flowchart TD
         SEQ["EXTRACT_AND_SEQUENCE"]
         TRIM["READ_TRIMMING"]
         READQC["READ_QC"]
-        INDEX["INDEX_GENOME"]
-        ALIGN["ALIGN_TO_INDEX"]
+        ALIGN["GENOME_ALIGN"]
         COUNT["GENE_COUNTS"]
-        COLLECT --> SEQ --> TRIM --> READQC --> INDEX --> ALIGN --> COUNT 
+        COLLECT --> SEQ --> TRIM --> READQC --> ALIGN --> COUNT 
     end
 
     ENRICH["FUNCTIONAL_ENRICHMENT"]
@@ -57,11 +56,9 @@ flowchart TD
     REAR --> RNAPROCESSING
     RNAPROCESSING -->  PCA
     RNAPROCESSING --> DETEMP
-    RNAPROCESSING --> DESTAGE
     RNAPROCESSING --> DEIMM
     immunelist --> DEIMM
     DETEMP -- DE gene lists --> ENRICH
-    DESTAGE -- DE gene lists --> ENRICH
     DEIMM -- DE gene lists --> ENRICH
     funcdb --> ENRICH
     ENRICH --> ANNOTATE
