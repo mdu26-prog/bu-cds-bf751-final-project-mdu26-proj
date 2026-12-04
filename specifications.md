@@ -14,12 +14,12 @@ config:
 ---
 flowchart TD
     %% samples[/"samplesheet.csv<br>temperature, infection status,<br>life stage, replicate"/]
-    genome[/"Ae. aegypti reference genome FASTA"/]
-    gtf[/"Gene annotation GTF"/]
-    immunelist[/"Curated immune gene list"/]
+    %% genome[/"Ae. aegypti reference genome FASTA"/]
+    %% gtf[/"Gene annotation GTF"/]
+    %% immunelist[/"Curated immune gene list"/]
     funcdb[/"Functional annotation DB<br>GO / KEGG"/]
 
-    REAR["REAR_AND_TREAT<br>Rear mosquitoes under different temperature and infection conditions"]
+    %% REAR["REAR_AND_TREAT<br>Rear mosquitoes under different temperature and infection conditions"]
     %%COLLECT["COLLECT_SAMPLES<br>life stage, replicate"]
     %%EXTRACT["RNA_EXTRACTION_AND_QC"]
     %%SEQ["LIBRARY_PREP_AND_SEQUENCING"]
@@ -34,8 +34,8 @@ flowchart TD
     %%MATRIX["COUNT_MATRIX"]
     %% NORM["NORMALIZATION"]
     PCA["PCA_AND_SAMPLE_CLUSTERING"]
-    DEIMM["DE_IMMUNE_INFECTION_x_TEMP"]
     DETEMP["DE_TEMPERATURE"]
+    DEIMM["DE_INFECTION_x_TEMP"]
     %% DESTAGE["DE_LIFE_STAGE"]
     %% adding in
     subgraph RNAPROCESSING["RNA_PROCESS"]
@@ -50,20 +50,15 @@ flowchart TD
     end
 
     ENRICH["FUNCTIONAL_ENRICHMENT"]
-    ANNOTATE["ANNOTATE_DE_GENES"]
     CANDIDATES["CANDIDATE_GENE_PRIORITIZATION"]
 
-    REAR --> RNAPROCESSING
     RNAPROCESSING -->  PCA
     RNAPROCESSING --> DETEMP
     RNAPROCESSING --> DEIMM
-    immunelist --> DEIMM
     DETEMP -- DE gene lists --> ENRICH
     DEIMM -- DE gene lists --> ENRICH
     funcdb --> ENRICH
-    ENRICH --> ANNOTATE
-    gtf --> ANNOTATE
-    genome --> ANNOTATE
-    ENRICH --> CANDIDATES
-    immunelist --> CANDIDATES
+    DETEMP --> CANDIDATES
+    DEIMM --> CANDIDATES
+    ENRICH -- enriched pathways --> CANDIDATES
 ```
