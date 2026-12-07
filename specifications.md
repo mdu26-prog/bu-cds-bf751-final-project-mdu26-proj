@@ -5,7 +5,7 @@
 config:
     layout: elk
     elk:
-        mergeEdges: true
+        mergeEdges: false
         nodePlacementStrategy: BRANDES_KOEPF
     flowchart:
         nodeSpacing: 20
