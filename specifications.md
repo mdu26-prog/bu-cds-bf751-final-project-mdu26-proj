@@ -58,7 +58,7 @@ flowchart TD
     DETEMP -- DE gene lists --> ENRICH
     DEIMM -- DE gene lists --> ENRICH
     funcdb --> ENRICH
-    DETEMP --> CANDIDATES
-    DEIMM --> CANDIDATES
+    DETEMP -- DE gene lists --> CANDIDATES
+    DEIMM -- DE gene lists --> CANDIDATES
     ENRICH -- enriched pathways --> CANDIDATES
 ```
