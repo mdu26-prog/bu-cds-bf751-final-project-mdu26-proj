@@ -55,10 +55,10 @@ flowchart TD
     RNAPROCESSING -->  PCA
     RNAPROCESSING --> DETEMP
     RNAPROCESSING --> DEIMM
-    DETEMP -- DE gene lists --> ENRICH
-    DEIMM -- DE gene lists --> ENRICH
+    DETEMP --> ENRICH
+    DEIMM --> ENRICH
     funcdb --> ENRICH
-    DETEMP -- DE gene lists --> CANDIDATES
-    DEIMM -- DE gene lists --> CANDIDATES
+    DETEMP --> CANDIDATES
+    DEIMM --> CANDIDATES
     ENRICH -- enriched pathways --> CANDIDATES
 ```
